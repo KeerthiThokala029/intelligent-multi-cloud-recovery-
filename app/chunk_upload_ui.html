@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; color: var(--text-color, #222); font-family: sans-serif; }
+  .panel { border: 1px solid var(--border-color, #d8d8d8); border-radius: 10px; padding: 16px; }
+  .hint { font-size: 13px; opacity: .8; line-height: 1.5; }
+  input, button { font: inherit; }
+  input[type=file] { display: block; width: 100%; margin: 14px 0; }
+  button { border: 0; border-radius: 7px; padding: 10px 16px; cursor: pointer; background: #2563eb; color: white; }
+  button:disabled { opacity: .55; cursor: wait; }
+  progress { width: 100%; height: 16px; margin-top: 12px; }
+  #status { margin-top: 10px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #results { margin-top: 12px; font-size: 13px; }
+  .result { border-top: 1px solid var(--border-color, #ddd); padding: 9px 0; }
+  .success { color: #16803c; }
+  .error { color: #b42318; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <strong>Chunk-based file upload</strong>
+  <p class="hint">Files are transferred in 8 MiB parts and streamed into the existing ingestion pipeline. Upload time depends on your browser, network, and available disk space.</p>
+  <input id="files" type="file" multiple>
+  <button id="uploadButton" type="button">Upload selected files</button>
+  <progress id="progress" value="0" max="100" aria-label="Upload progress"></progress>
+  <div id="status" role="status">Select one or more files to begin.</div>
+  <div id="results"></div>
+</div>
+<script>
+(() => {
+  const API = "__API_BASE__";
+  const TOKEN = "__UPLOAD_TOKEN__";
+  const IMPORTANCE = __IMPORTANCE__;
+  const CHANGES_PER_DAY = __CHANGES_PER_DAY__;
+  const CHUNK_SIZE = 8 * 1024 * 1024;
+  const input = document.getElementById("files");
+  const button = document.getElementById("uploadButton");
+  const progress = document.getElementById("progress");
+  const status = document.getElementById("status");
+  const results = document.getElementById("results");
+
+  function headers(extra = {}) {
+    return { "X-Upload-Token": TOKEN, ...extra };
+  }
+  function formatBytes(value) {
+    if (value < 1024 * 1024) return `${value.toLocaleString()} bytes`;
+    return `${(value / (1024 * 1024)).toFixed(2)} MiB`;
+  }
+  async function requestWithRetry(url, options, attempts = 3) {
+    let lastError;
+    for (let attempt = 0; attempt < attempts; attempt++) {
+      try {
+        const response = await fetch(url, options);
+        if (!response.ok) {
+          const detail = await response.text();
+          throw new Error(detail || `HTTP ${response.status}`);
+        }
+        return response;
+      } catch (error) {
+        lastError = error;
+        if (attempt + 1 < attempts) {
+          await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+        }
+      }
+    }
+    throw lastError;
+  }
+  async function uploadFile(file, overallBefore, totalBytes) {
+    const startResponse = await requestWithRetry(`${API}/api/uploads/start`, {
+      method: "POST",
+      headers: headers({ "Content-Type": "application/json" }),
+      body: JSON.stringify({
+        filename: file.name,
+        total_size: file.size,
+        importance: IMPORTANCE,
+        changes_per_day: CHANGES_PER_DAY
+      })
+    });
+    const start = await startResponse.json();
+    let sent = 0;
+
+    for (let index = 0; index < start.chunk_count; index++) {
+      const begin = index * start.chunk_size;
+      const chunk = file.slice(begin, Math.min(begin + start.chunk_size, file.size));
+      await requestWithRetry(
+        `${API}/api/uploads/${start.upload_id}/chunks/${index}`,
+        {
+          method: "PUT",
+          headers: headers({ "Content-Type": "application/octet-stream" }),
+          body: chunk
+        }
+      );
+      sent += chunk.size;
+      const overall = overallBefore + sent;
+      progress.value = totalBytes ? (overall / totalBytes) * 100 : 100;
+      status.textContent = `Uploading ${file.name}: ${formatBytes(sent)} of ${formatBytes(file.size)}`;
+    }
+
+    const completeResponse = await requestWithRetry(
+      `${API}/api/uploads/${start.upload_id}/complete`,
+      { method: "POST", headers: headers() }
+    );
+    return await completeResponse.json();
+  }
+
+  button.addEventListener("click", async () => {
+    const files = Array.from(input.files || []);
+    if (!files.length) {
+      status.textContent = "Please select at least one file.";
+      return;
+    }
+
+    button.disabled = true;
+    results.textContent = "";
+    const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
+    let completedBytes = 0;
+    let successCount = 0;
+
+    try {
+      for (const file of files) {
+        status.textContent = `Starting ${file.name}…`;
+        try {
+          const result = await uploadFile(file, completedBytes, totalBytes);
+          completedBytes += file.size;
+          successCount++;
+          const item = document.createElement("div");
+          item.className = "result success";
+          item.textContent =
+            `${result.file_name} — INGESTED — ${formatBytes(result.size_bytes)}\n` +
+            `File ID: ${result.file_id}\nSHA-256: ${result.sha256}`;
+          results.appendChild(item);
+        } catch (error) {
+          const item = document.createElement("div");
+          item.className = "result error";
+          item.textContent = `${file.name} — FAILED: ${error.message}`;
+          results.appendChild(item);
+          completedBytes += file.size;
+        }
+      }
+      progress.value = 100;
+      status.textContent =
+        `Finished: ${successCount} of ${files.length} file(s) ingested. ` +
+        "Use Refresh Ingestion Catalog in the dashboard to update the catalog.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

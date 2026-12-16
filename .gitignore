@@ -1,0 +1,96 @@
+﻿venv/
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.streamlit/secrets.toml
+.azurite/
+backups/
+data/ingestion/staging/
+data/recovered/
+*.log
+.DS_Store
+Thumbs.db
+
+data/large_upload_test_250mb.bin
+
+# Local dashboard backups and archives
+dashboard_backup*.py
+app.zip
+tests.zip
+
+# Local emulator runtime files
+azurite-debug.log
+__azurite_db_blob__*.json
+
+# Local storage emulator and uploaded files
+.azurite-local/
+__blobstorage__/
+uploads/
+
+__azurite_db_*.json
+
+# Temporary duplicate patch folders
+phase1_ingestion_patch/
+phase1_ingestion_patch (1)/
+
+# Local runtime state
+data/active_cloud.json
+data/cloud_availability.json
+data/cloud_availability.tmp
+data/backup_scheduler_state.json
+data/remote_backup_history.jsonl
+
+# Local emulator and manual test outputs
+data/aws_emulator_downloaded.txt
+data/aws_emulator_test.txt
+data/aws_remote_router_test.txt
+data/azure_emulator_downloaded.txt
+data/azure_emulator_test.txt
+data/azure_remote_router_test.txt
+data/failover_demo.txt
+data/remote_download_test.txt
+data/remote_recovery_aws_final.txt
+data/remote_recovery_restored.txt
+data/remote_recovery_restored_2.txt
+data/remote_upload_demo.txt
+data/restored_router_live_demo.txt
+data/router_live_demo.txt
+data/sync_test.txt
+data/test-file-001-restored.txt
+data/test-file-001-restored-2.txt
+
+# Local ingestion history
+data/ingestion/manifest.jsonl
+data/ingestion/manifest_before_*.jsonl
+data/ingestion/manifest_path_fix_temp.jsonl
+
+# Local Azurite configuration
+data/azurite/
+
+# Local archives and backup copies
+app.zip
+tests.zip
+dashboard_backup*.py
+
+# Local emulator files
+azurite-debug.log
+__azurite_db_blob__.json
+__azurite_db_blob_extent__.json
+
+# Generated test outputs and file listings
+dynamic_live_test.txt
+dynamic_scheduler_test.txt
+project_files.txt
+
+# Accidental artifact
+afecrlf=false*
+app/backup_scheduler_before_dynamic.py
