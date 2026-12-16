@@ -16,13 +16,12 @@ The system is designed to improve data availability, monitor cloud resource cond
 6. [⚙️ Installation and Setup](#️-installation-and-setup)
 7. [▶️ Running the Application](#️-running-the-application)
 8. [🧪 Testing](#-testing)
-9. [📸 Dashboard Screenshots](#-dashboard-screenshots)
-10. [📊 Results and Performance](#-results-and-performance)
-11. [🔒 Data Integrity and Security](#-data-integrity-and-security)
-12. [🎯 Project Objectives](#-project-objectives)
-13. [🚀 Future Enhancements](#-future-enhancements)
-14. [👩‍💻 Author](#-author)
-15. [📄 License](#-license)
+9. [📊 Results and Performance](#-results-and-performance)
+10. [🔒 Data Integrity and Security](#-data-integrity-and-security)
+11. [🎯 Project Objectives](#-project-objectives)
+12. [🚀 Future Enhancements](#-future-enhancements)
+13. [👩‍💻 Author](#-author)
+14. [📄 License](#-license)
 
 ---
 
@@ -48,8 +47,6 @@ The system follows a modular multi-cloud architecture that integrates data inges
 
 **1. Data Ingestion Module**
 
-This module accepts files from users and prepares them for backup processing.
-
 - Supports chunk-based file ingestion.
 - Records file metadata.
 - Calculates SHA-256 checksums.
@@ -57,55 +54,28 @@ This module accepts files from users and prepares them for backup processing.
 
 **2. Cloud Resource Monitoring Module**
 
-This module monitors important cloud resource parameters to evaluate the condition of the storage environment.
-
-The monitored parameters include:
-
-- CPU usage
-- Memory usage
-- Storage usage
-- Network activity
-- Response time
-
-The collected metrics help identify potential performance problems and provide input for failure prediction.
+Monitors CPU usage, memory usage, storage usage, network activity, and response time to evaluate cloud resource conditions.
 
 **3. Failure Prediction Module**
 
-The failure prediction module uses a trained Random Forest machine learning model to analyze cloud resource metrics.
-
-- Processes the selected resource parameters.
-- Estimates potential failure risk.
-- Classifies cloud conditions into risk levels.
-- Provides prediction information for backup and recovery decisions.
+Uses a trained Random Forest machine learning model to analyze cloud resource metrics, estimate potential failure risk, and classify cloud conditions into risk levels.
 
 **4. Intelligent Frequency-Based Backup Module**
 
-This module determines backup priority using three important factors:
-
-- Data importance.
-- File modification frequency.
-- Predicted cloud failure risk.
-
-The backup scheduling mechanism uses these factors to prioritize files and determine suitable backup operations.
+Determines backup priority using data importance, file modification frequency, and predicted cloud failure risk.
 
 **5. Multi-Cloud Storage Management Module**
-
-The system manages two cloud storage locations:
 
 - **Cloud A – Primary Storage:** Uses the Azure Blob Storage adapter.
 - **Cloud B – Secondary Storage:** Uses an S3-compatible storage adapter.
 
-A storage router selects the appropriate storage adapter for storage operations. This modular design separates storage management from the main application logic.
+A storage router selects the appropriate storage adapter for storage operations.
 
 **6. Data Synchronization Module**
 
-This module supports synchronization between primary and secondary storage locations.
-
-It helps maintain backup copies and supports data consistency during relevant storage and recovery operations.
+Supports synchronization between primary and secondary storage locations to help maintain backup copies and data consistency.
 
 **7. Failover, Failback, and Recovery Module**
-
-This module supports data availability when the primary cloud experiences a degraded condition.
 
 - Supports failover to secondary storage.
 - Provides data recovery functionality.
@@ -113,34 +83,15 @@ This module supports data availability when the primary cloud experiences a degr
 - Synchronizes data between storage locations.
 - Includes cloud migration workflows.
 
-Failover and recovery operations are performed according to the implemented system conditions and safety checks.
-
 **8. Data Integrity Verification Module**
 
-The system uses SHA-256 hashing to verify file integrity during relevant data handling and recovery operations.
-
-This helps identify unintended modifications or data corruption.
+Uses SHA-256 hashing to verify file integrity during relevant data handling and recovery operations.
 
 **9. Streamlit Dashboard**
 
-The dashboard provides a centralized interface for interacting with the implemented system functionalities.
-
-It includes:
-
-- System overview.
-- Data upload.
-- Cloud monitoring.
-- Failure prediction.
-- Intelligent backup.
-- Cloud migration.
-- Failover and recovery.
-- Data integrity.
-- Performance and benchmarks.
-- Activity logs.
+Provides a centralized interface for system overview, data upload, cloud monitoring, failure prediction, intelligent backup, cloud migration, failover and recovery, data integrity, performance benchmarks, and activity logs.
 
 ### 🔄 Overall System Workflow
-
-The system operates through the following sequence:
 
 1. Users upload files through the dashboard.
 2. The data ingestion module processes the files and records their metadata.
@@ -186,7 +137,7 @@ This separation improves maintainability and allows individual modules to be tes
 - Considers data importance.
 - Evaluates file modification frequency.
 - Incorporates predicted failure risk.
-- Prioritizes backup operations using the calculated backup priority.
+- Prioritizes backup operations using calculated backup priority.
 
 ### ☁️ 4. Multi-Cloud Storage Management
 
@@ -423,11 +374,11 @@ The complete test suite was successfully executed in the local test environment 
 
 ---
 
-## 📸 Dashboard Screenshots
+## 📊 Results and Performance
 
-The following screenshots illustrate the implemented dashboard sections and their interfaces.
+This section presents the implemented dashboard interfaces, benchmark measurements, and observed outcomes from the project evaluation.
 
-### 🏠 1. Dashboard Overview
+### 🖥️ 1. Dashboard Overview
 
 The overview section provides a summary of the system's current activity and status.
 
@@ -453,7 +404,7 @@ The cloud monitoring section displays resource information and cloud condition d
 
 ### 🤖 4. Failure Prediction
 
-The failure prediction section presents the machine learning-based risk estimation and cloud condition information.
+The failure prediction section presents machine learning-based risk estimation and cloud condition information.
 
 ![Failure Prediction 1](docs/screenshots/Failure-prediction1.png.jpeg)
 
@@ -491,7 +442,7 @@ The data integrity section presents file integrity verification functionality us
 
 ### 📈 9. Performance and Benchmarks
 
-The performance section presents benchmark information from the local test environment.
+The performance section presents benchmark information recorded in the local test environment.
 
 ![Performance Benchmark 1](docs/screenshots/Performance-Bench%20mark1.png.jpeg)
 
@@ -504,12 +455,6 @@ The performance section presents benchmark information from the local test envir
 The activity logs section provides information about recorded system operations.
 
 ![Activity Logs](docs/screenshots/Activity-logs.png.jpeg)
-
----
-
-## 📊 Results and Performance
-
-The system was evaluated using local synthetic workloads to observe file ingestion and workflow execution performance.
 
 ### 📌 Benchmark Results
 
