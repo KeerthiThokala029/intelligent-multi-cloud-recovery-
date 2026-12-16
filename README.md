@@ -1,4 +1,6 @@
-# ☁️ Intelligent Multi-Cloud Data Recovery and Failure Prediction System with Frequency-Based Backup
+# Intelligent Multi-Cloud Data Recovery and Failure Prediction System with Frequency-Based Backup
+
+![License: Not specified](https://img.shields.io/badge/license-not%20specified-lightgrey)
 
 An intelligent multi-cloud data protection system that combines machine learning-based failure prediction, frequency-based backup prioritization, cloud storage management, and automated data recovery.
 
@@ -6,7 +8,35 @@ The system is designed to improve data availability, monitor cloud resource cond
 
 ---
 
-## 📌 Project Overview
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [System Architecture](#system-architecture)
+- [Key Features](#key-features)
+- [Technologies Used](#technologies-used)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Running the Application](#running-the-application)
+- [Testing](#testing)
+- [Data Integrity and Security](#data-integrity-and-security)
+- [Project Objectives](#project-objectives)
+- [Future Enhancements](#future-enhancements)
+- [Results](#results)
+  - [Dashboard Overview](#1-dashboard-overview)
+  - [Data Upload](#2-data-upload)
+  - [Cloud Monitoring](#3-cloud-monitoring)
+  - [Failure Prediction](#4-failure-prediction)
+  - [Intelligent Backup](#5-intelligent-backup)
+  - [Cloud Migration](#6-cloud-migration)
+  - [Failover and Recovery](#7-failover-and-recovery)
+  - [Data Integrity](#8-data-integrity)
+  - [Performance and Benchmarks](#9-performance-and-benchmarks)
+  - [Activity Logs](#10-activity-logs)
+- [Author and Connect](#author-and-connect)
+- [License](#license)
+
+---
+## ≡ƒôî Project Overview
 
 The **Intelligent Multi-Cloud Data Recovery and Failure Prediction System with Frequency-Based Backup** is a Python-based project that integrates cloud monitoring, machine learning, intelligent backup scheduling, and recovery mechanisms.
 
@@ -18,7 +48,7 @@ A Streamlit dashboard provides an interface for monitoring system activity and i
 
 ---
 
-## 🏗️ System Architecture
+## ≡ƒÅù∩╕Å System Architecture
 
 The following architecture illustrates the major components of the proposed system and their interactions, including data ingestion, cloud monitoring, failure prediction, intelligent backup, multi-cloud storage, and recovery operations.
 
@@ -26,9 +56,9 @@ The following architecture illustrates the major components of the proposed syst
 
 ---
 
-## ✨ Key Features
+## Γ£¿ Key Features
 
-### 📊 1. Cloud Resource Monitoring
+### ≡ƒôè 1. Cloud Resource Monitoring
 - Monitors CPU usage.
 - Tracks memory utilization.
 - Observes storage usage.
@@ -36,37 +66,37 @@ The following architecture illustrates the major components of the proposed syst
 - Tracks response time.
 - Evaluates cloud resource conditions.
 
-### 🤖 2. Machine Learning-Based Failure Prediction
+### ≡ƒñû 2. Machine Learning-Based Failure Prediction
 - Uses the Random Forest algorithm.
 - Analyzes cloud resource parameters.
 - Estimates potential failure risk.
 - Classifies cloud conditions based on risk levels.
 
-### 🔄 3. Intelligent Frequency-Based Backup
+### ≡ƒöä 3. Intelligent Frequency-Based Backup
 - Considers data importance.
 - Evaluates file modification frequency.
 - Incorporates predicted failure risk.
 - Prioritizes backup operations using the calculated backup priority.
 
-### ☁️ 4. Multi-Cloud Storage Management
+### Γÿü∩╕Å 4. Multi-Cloud Storage Management
 - Supports Azure Blob Storage through the Azure storage adapter.
 - Supports S3-compatible storage through the S3 storage adapter.
 - Uses a storage router to select the appropriate storage adapter.
 - Maintains primary and secondary cloud storage roles.
 
-### 🚨 5. Failover and Recovery
+### ≡ƒÜ¿ 5. Failover and Recovery
 - Supports cloud failover operations.
 - Implements synchronization between storage locations.
 - Supports failback operations.
 - Provides data recovery functionality.
 - Includes cloud migration and storage management workflows.
 
-### 🔐 6. Data Integrity Verification
+### ≡ƒöÉ 6. Data Integrity Verification
 - Uses SHA-256 hashing.
 - Verifies file integrity.
 - Supports integrity checking during data handling and recovery workflows.
 
-### 📈 7. Interactive Streamlit Dashboard
+### ≡ƒôê 7. Interactive Streamlit Dashboard
 The dashboard provides the following sections:
 
 - Overview
@@ -82,7 +112,7 @@ The dashboard provides the following sections:
 
 ---
 
-## 🛠️ Technologies Used
+## ≡ƒ¢á∩╕Å Technologies Used
 
 | Category | Technologies |
 |---|---|
@@ -100,79 +130,79 @@ The dashboard provides the following sections:
 
 ---
 
-## 📂 Project Structure
+## ≡ƒôé Project Structure
 
 ```text
 intelligent-multicloud-recover/
-│
-├── app/
-│   ├── storage_adapters/
-│   │   ├── azure_adapter.py
-│   │   ├── s3_adapter.py
-│   │   ├── base.py
-│   │   └── factory.py
-│   │
-│   ├── active_cloud.py
-│   ├── backup_engine.py
-│   ├── backup_scheduler.py
-│   ├── chunk_upload_service.py
-│   ├── cloud_manager.py
-│   ├── data_ingestion.py
-│   ├── failback.py
-│   ├── failover.py
-│   ├── failure_prediction.py
-│   ├── health_monitor.py
-│   ├── main.py
-│   ├── monitor_service.py
-│   ├── monitoring.py
-│   ├── recovery.py
-│   ├── storage_router.py
-│   └── synchronization.py
-│
-├── data/
-│   ├── cloud_metrics.csv
-│   ├── failure_training.csv
-│   └── sample_important_data.txt
-│
-├── docs/
-│   └── architecture/
-│       └── system-architecture.jpeg
-│
-├── models/
-│   └── failure_prediction_model.joblib
-│
-├── tests/
-│   ├── test_active_cloud.py
-│   ├── test_backup_engine.py
-│   ├── test_cloud_manager.py
-│   ├── test_data_ingestion.py
-│   ├── test_failback.py
-│   ├── test_failover.py
-│   ├── test_failure_prediction.py
-│   ├── test_health_monitor.py
-│   ├── test_main.py
-│   ├── test_monitor_service.py
-│   ├── test_monitoring.py
-│   ├── test_recovery.py
-│   ├── test_storage_adapters.py
-│   ├── test_storage_router.py
-│   └── test_synchronization.py
-│
-├── .streamlit/
-│   └── config.toml
-│
-├── dashboard.py
-├── batch_test.py
-├── large_data_test.py
-├── requirements.txt
-├── package.json
-├── package-lock.json
-└── README.md
+Γöé
+Γö£ΓöÇΓöÇ app/
+Γöé   Γö£ΓöÇΓöÇ storage_adapters/
+Γöé   Γöé   Γö£ΓöÇΓöÇ azure_adapter.py
+Γöé   Γöé   Γö£ΓöÇΓöÇ s3_adapter.py
+Γöé   Γöé   Γö£ΓöÇΓöÇ base.py
+Γöé   Γöé   ΓööΓöÇΓöÇ factory.py
+Γöé   Γöé
+Γöé   Γö£ΓöÇΓöÇ active_cloud.py
+Γöé   Γö£ΓöÇΓöÇ backup_engine.py
+Γöé   Γö£ΓöÇΓöÇ backup_scheduler.py
+Γöé   Γö£ΓöÇΓöÇ chunk_upload_service.py
+Γöé   Γö£ΓöÇΓöÇ cloud_manager.py
+Γöé   Γö£ΓöÇΓöÇ data_ingestion.py
+Γöé   Γö£ΓöÇΓöÇ failback.py
+Γöé   Γö£ΓöÇΓöÇ failover.py
+Γöé   Γö£ΓöÇΓöÇ failure_prediction.py
+Γöé   Γö£ΓöÇΓöÇ health_monitor.py
+Γöé   Γö£ΓöÇΓöÇ main.py
+Γöé   Γö£ΓöÇΓöÇ monitor_service.py
+Γöé   Γö£ΓöÇΓöÇ monitoring.py
+Γöé   Γö£ΓöÇΓöÇ recovery.py
+Γöé   Γö£ΓöÇΓöÇ storage_router.py
+Γöé   ΓööΓöÇΓöÇ synchronization.py
+Γöé
+Γö£ΓöÇΓöÇ data/
+Γöé   Γö£ΓöÇΓöÇ cloud_metrics.csv
+Γöé   Γö£ΓöÇΓöÇ failure_training.csv
+Γöé   ΓööΓöÇΓöÇ sample_important_data.txt
+Γöé
+Γö£ΓöÇΓöÇ docs/
+Γöé   ΓööΓöÇΓöÇ architecture/
+Γöé       ΓööΓöÇΓöÇ system-architecture.jpeg
+Γöé
+Γö£ΓöÇΓöÇ models/
+Γöé   ΓööΓöÇΓöÇ failure_prediction_model.joblib
+Γöé
+Γö£ΓöÇΓöÇ tests/
+Γöé   Γö£ΓöÇΓöÇ test_active_cloud.py
+Γöé   Γö£ΓöÇΓöÇ test_backup_engine.py
+Γöé   Γö£ΓöÇΓöÇ test_cloud_manager.py
+Γöé   Γö£ΓöÇΓöÇ test_data_ingestion.py
+Γöé   Γö£ΓöÇΓöÇ test_failback.py
+Γöé   Γö£ΓöÇΓöÇ test_failover.py
+Γöé   Γö£ΓöÇΓöÇ test_failure_prediction.py
+Γöé   Γö£ΓöÇΓöÇ test_health_monitor.py
+Γöé   Γö£ΓöÇΓöÇ test_main.py
+Γöé   Γö£ΓöÇΓöÇ test_monitor_service.py
+Γöé   Γö£ΓöÇΓöÇ test_monitoring.py
+Γöé   Γö£ΓöÇΓöÇ test_recovery.py
+Γöé   Γö£ΓöÇΓöÇ test_storage_adapters.py
+Γöé   Γö£ΓöÇΓöÇ test_storage_router.py
+Γöé   ΓööΓöÇΓöÇ test_synchronization.py
+Γöé
+Γö£ΓöÇΓöÇ .streamlit/
+Γöé   ΓööΓöÇΓöÇ config.toml
+Γöé
+Γö£ΓöÇΓöÇ dashboard.py
+Γö£ΓöÇΓöÇ batch_test.py
+Γö£ΓöÇΓöÇ large_data_test.py
+Γö£ΓöÇΓöÇ requirements.txt
+Γö£ΓöÇΓöÇ package.json
+Γö£ΓöÇΓöÇ package-lock.json
+ΓööΓöÇΓöÇ README.md
 ```
 
 ---
 
-## ⚙️ Installation and Setup
+## ΓÜÖ∩╕Å Installation and Setup
 
 ### 1. Clone the Repository
 
@@ -216,7 +246,7 @@ npm install
 
 ---
 
-## ▶️ Running the Application
+## Γû╢∩╕Å Running the Application
 
 Start the Streamlit dashboard:
 
@@ -228,7 +258,7 @@ The dashboard will open in your default browser.
 
 ---
 
-## 🧪 Testing
+## ≡ƒº¬ Testing
 
 The project includes automated unit and integration tests using Pytest.
 
@@ -247,7 +277,7 @@ The complete test suite was successfully executed in the local test environment 
 
 ---
 
-## 🔒 Data Integrity and Security
+## ≡ƒöÆ Data Integrity and Security
 
 The system incorporates SHA-256 hashing to support data integrity verification.
 
@@ -257,7 +287,7 @@ Cloud credentials should be configured securely in the local environment. Never 
 
 ---
 
-## 🎯 Project Objectives
+## ≡ƒÄ» Project Objectives
 
 1. To monitor cloud resource parameters such as CPU, memory, storage, network activity, and response time to identify potential failures.
 2. To apply machine learning techniques, particularly the Random Forest algorithm, to predict cloud failures and estimate risk levels.
@@ -267,7 +297,7 @@ Cloud credentials should be configured securely in the local environment. Never 
 
 ---
 
-## 🚀 Future Enhancements
+## ≡ƒÜÇ Future Enhancements
 
 - Integration with additional cloud storage providers.
 - Enhanced failure prediction using larger and more diverse datasets.
@@ -275,20 +305,67 @@ Cloud credentials should be configured securely in the local environment. Never 
 - Expanded cloud performance analytics.
 - Deployment and evaluation in live cloud environments.
 
+## Results
+### 1. Dashboard Overview
+![Dashboard Overview 1](docs/screenshots/Dashboard-overview1.png.jpeg)
+![Dashboard Overview 2](docs/screenshots/Dashboard-overview2.png.jpeg)
+
+### 2. Data Upload
+![Data Upload 1](docs/screenshots/Data-upload1.png.jpeg)
+![Data Upload 2](docs/screenshots/Data-upload2.png.jpeg)
+
+### 3. Cloud Monitoring
+![Cloud Monitoring 1](docs/screenshots/Cloud-monitoring1.png.jpeg)
+![Cloud Monitoring 2](docs/screenshots/Cloud-monitoring2.png.jpeg)
+
+### 4. Failure Prediction
+![Failure Prediction 1](docs/screenshots/Failure-prediction1.png.jpeg)
+![Failure Prediction 2](docs/screenshots/Failure-prediction2.png.jpeg)
+
+### 5. Intelligent Backup
+![Intelligent Backup 1](docs/screenshots/Intelligent-backup1.png.jpeg)
+![Intelligent Backup 2](docs/screenshots/Intelligent-backup2.png.jpeg)
+
+### 6. Cloud Migration
+![Cloud Migration 1](docs/screenshots/Cloud-migration1.png.jpeg)
+![Cloud Migration 2](docs/screenshots/Cloud-migration2.png.jpeg)
+
+### 7. Failover and Recovery
+![Failover Recovery 1](docs/screenshots/Failover-Recovery1.png.jpeg)
+![Failover Recovery 2](docs/screenshots/Failover-Recovery2.png.jpeg)
+
+### 8. Data Integrity
+![Data Integrity](docs/screenshots/Data-integrity.png.jpeg)
+
+### 9. Performance and Benchmarks
+![Performance Benchmark 1](docs/screenshots/Performance-Bench%20mark1.png.jpeg)
+![Performance Benchmark 2](docs/screenshots/Performance-Bench%20mark2.png.jpeg)
+![Performance Benchmark 3](docs/screenshots/Performace-Bench%20mark3.png.jpeg)
+
+### 10. Activity Logs
+![Activity Logs](docs/screenshots/Activity-logs.png.jpeg)
+
+
 ---
 
-## 👩‍💻 Author
+## Author and Connect
 
-**Keerthi Thokala**
+**Author:** Keerthi Thokala
 
-GitHub: [KeerthiThokala029](https://github.com/KeerthiThokala029)
+**GitHub Profile:** [KeerthiThokala029](https://github.com/KeerthiThokala029)
+
+**Project Repository:** [Intelligent Multi-Cloud Recovery](https://github.com/KeerthiThokala029/intelligent-multi-cloud-recovery-)
+
+Intelligent Multi-Cloud Recovery System
+
+Failure Prediction | Frequency-Based Backup | Multi-Cloud Storage | Automated Data Recovery
 
 ---
 
-## 📄 License
+## License
 
 No open-source license has currently been added to this repository.
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+If you find this project interesting, consider giving the repository a star!
